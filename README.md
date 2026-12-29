@@ -22,14 +22,20 @@ npm run build    # static output in dist/
 
 ## Deploying
 
-Every push to `main` runs `.github/workflows/deploy.yml`. It builds the site and uploads the compiled files
-(the contents of `dist/`) to Hostinger over FTP, into `public_html`.
+The site is hosted on GitHub Pages. Every push to `main` runs `.github/workflows/deploy.yml`, which builds
+the site and publishes the compiled files (the contents of `dist/`).
 
-The FTP details are stored as repository secrets on GitHub (Settings > Secrets and variables > Actions):
-`FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`. They come from hPanel > Files > FTP Accounts.
+One-time setup on GitHub: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 
-Only files that changed since the last upload are sent. To run a deploy by hand, open the Actions tab,
-choose "Build and deploy" and click "Run workflow".
+Until a custom domain is connected, the site is served from a sub-folder
+(`https://kirel-creations.github.io/csssecurity/`). The pages are written with top-level links such as
+`/contact`, so for that address the build adds the sub-folder to every link. This is done in
+`astro.config.mjs` and is switched on by the `SITE_BASE` setting, which the workflow fills in by itself.
+A normal `npm run build` on your computer is not affected.
+
+To connect the real domain: add it under Settings > Pages > Custom domain, point the DNS records to
+GitHub Pages, then open the Actions tab, choose "Build and deploy" and click "Run workflow" once so the
+links are rebuilt for the new address.
 
 ## Before going live
 
