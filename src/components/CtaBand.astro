@@ -1,0 +1,83 @@
+---
+import { company, tel } from '../data/site';
+const values = ['Trained staff', 'Supervision', 'Round the clock', 'Custom plans', 'ISO certified'];
+---
+<section class="cta">
+  <div class="container">
+    <div class="box">
+      <div class="target" aria-hidden="true"></div>
+      <p class="msg">As a leading security company in Kerala, we can help you plan the right security cover for your site.</p>
+      <a href="/contact#enquiry" class="btn btn-bracket">Get a quote</a>
+    </div>
+    <ul class="values">
+      {values.map((v) => <li><span class="dot-target"></span>{v}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    background: var(--navy);
+    padding: 0 0 90px;
+    margin-top: 110px;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+  }
+  .box {
+    position: relative;
+    top: -60px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 50px 56px;
+    background: #fff radial-gradient(#eee 1.5px, transparent 2px) 0 0 / 16px 16px;
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(3, 5, 25, 0.15);
+    margin-bottom: -10px;
+  }
+  .msg {
+    flex: 1;
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .values {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+  }
+  .values li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 500;
+    text-align: center;
+  }
+  @media (max-width: 960px) {
+    .box {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 32px;
+    }
+    .values {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

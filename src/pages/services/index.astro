@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServicesStack from '../../components/ServicesStack.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<Layout title="Services">
+  <PageHero
+    title="Our services"
+    text="Security guarding, gunman services, training, hotel security, cash & facility protection, housekeeping, and pickers and packers, from one integrated team."
+    crumbs={[{ label: 'Services' }]}
+  />
+  <section class="section">
+    <div class="container"><ServicesStack /></div>
+  </section>
+  <Faq />
+  <CtaBand />
+</Layout>

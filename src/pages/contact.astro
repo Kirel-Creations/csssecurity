@@ -1,0 +1,257 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { offices, alsoServing, company, services, tel, wa } from '../data/site';
+---
+<Layout title="Contact">
+  <PageHero title="Contact us" crumbs={[{ label: 'Contact us' }]} />
+
+  <!-- Contact cards -->
+  <section class="cards-sec">
+    <div class="container cards">
+      <article class="card">
+        <Icon name="phone" class="bg-icon" />
+        <h3>Phone</h3>
+        <p>Our team is available {company.hours}.</p>
+        {company.phones.map((p) => <a class="val" href={tel(p)}>{p}</a>)}
+      </article>
+      <article class="card">
+        <Icon name="mail" class="bg-icon" />
+        <h3>Email &amp; WhatsApp</h3>
+        <p>Send your requirement and we'll reply with a plan and a quote.</p>
+        <a class="val" href={`mailto:${company.email}`}>{company.email}</a>
+        <a class="val small" href={wa(company.whatsapp)} target="_blank" rel="noopener">WhatsApp {company.whatsapp}</a>
+      </article>
+      <article class="card">
+        <Icon name="pin" class="bg-icon" />
+        <h3>Location</h3>
+        <p>{company.address}</p>
+        <span class="val">Kochi, Kerala</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- Form + map -->
+  <section class="form-sec" id="enquiry">
+    <div class="container">
+      <h2 class="form-title">Fill up the form if you have any question</h2>
+      <div class="form-grid">
+        <iframe
+          class="map"
+          title="CSS corporate office on Google Maps"
+          src="https://www.google.com/maps?q=KNA+Plaza+Kundannoor+Maradu+Kochi&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        <!-- Static form: opens the visitor's mail app. Swap action for a form endpoint when going live. -->
+        <form class="form" action={`mailto:${company.email}`} method="post" enctype="text/plain">
+          <input name="Name" placeholder="Your name*" required autocomplete="name" aria-label="Your name" />
+          <input name="Email" type="email" placeholder="Your email" autocomplete="email" aria-label="Your email" />
+          <input name="Phone" type="tel" placeholder="Phone*" required autocomplete="tel" aria-label="Phone" />
+          <select name="Service" aria-label="Service" required>
+            <option value="">Select service*</option>
+            {services.map((s) => <option>{s.title}</option>)}
+          </select>
+          <textarea name="Message" rows="6" placeholder="Write message*" required aria-label="Message"></textarea>
+          <button type="submit" class="btn btn-bracket">Send now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offices -->
+  <section class="cards-sec offices-sec" id="offices">
+    <div class="container">
+      <div class="off-head">
+        <span class="tag center">Our offices</span>
+        <h2 class="title">11 offices across India</h2>
+      </div>
+      <div class="cards">
+        {offices.map((o) => (
+          <article class="card">
+            <Icon name="pin" class="bg-icon" />
+            <h3>{o.city.replace(' (Corporate Office)', '')}</h3>
+            <span class="kind">{o.kind ?? (o.city.includes('Corporate') ? 'Corporate office' : 'Regional office')}</span>
+            <p>{o.lines.slice(1).map((l) => <>{l}<br /></>)}</p>
+            {o.phones.map((p) => <a class="val" href={tel(p)}>{p}</a>)}
+            {o.whatsapp && <a class="val small" href={wa(o.whatsapp)} target="_blank" rel="noopener">WhatsApp {o.whatsapp}</a>}
+          </article>
+        ))}
+      </div>
+      <p class="also">We also work in {alsoServing.slice(0, -1).join(', ')} and {alsoServing.at(-1)}.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cards-sec {
+    background: var(--grey);
+    padding: 110px 0;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .card {
+    position: relative;
+    background: #fff;
+    border-radius: 6px;
+    padding: 44px 40px 40px;
+    overflow: hidden;
+  }
+  .card :global(.bg-icon) {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 52px;
+    height: 52px;
+    color: #e3e3e3;
+    stroke-width: 1.2;
+  }
+  .card h3 {
+    padding-right: 64px;
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: none;
+    margin-bottom: 14px;
+    color: #222;
+  }
+  .card p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #444;
+    margin-bottom: 22px;
+  }
+  .val {
+    display: block;
+    font-family: var(--head);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--red);
+    line-height: 1.4;
+  }
+  .val.small {
+    font-size: 18px;
+    margin-top: 6px;
+  }
+  a.val:hover {
+    color: var(--navy);
+  }
+
+  .form-sec {
+    padding: 110px 0;
+    background: #fff;
+  }
+  .form-title {
+    text-align: center;
+    font-size: clamp(28px, 3.2vw, 40px);
+    margin-bottom: 50px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+  .map {
+    width: 100%;
+    min-height: 420px;
+    height: 100%;
+    border: 1px solid #ddd;
+  }
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-content: start;
+  }
+  .form input,
+  .form select,
+  .form textarea {
+    font-family: var(--head);
+    font-size: 16px;
+    color: var(--navy);
+    padding: 16px 20px;
+    border: 1.5px solid #ddd;
+    border-radius: 3px;
+    background: #fff;
+    width: 100%;
+  }
+  .form ::placeholder {
+    color: #9a9a9a;
+  }
+  .form select {
+    color: #9a9a9a;
+  }
+  .form select:valid {
+    color: var(--navy);
+  }
+  .form textarea {
+    grid-column: 1 / -1;
+    resize: vertical;
+  }
+  .form input:focus,
+  .form select:focus,
+  .form textarea:focus {
+    outline: none;
+    border-color: var(--red);
+  }
+  .form button {
+    justify-self: start;
+    padding: 16px 34px;
+  }
+
+  .offices-sec .off-head {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .offices-sec .card h3 {
+    font-family: var(--head);
+    text-transform: uppercase;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .also {
+    margin: 40px 0 0;
+    text-align: center;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .offices-sec .card p:last-child {
+    margin-bottom: 0;
+  }
+  .kind {
+    display: block;
+    font-family: var(--head);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 960px) {
+    .cards,
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .map {
+      min-height: 320px;
+    }
+  }
+  @media (max-width: 560px) {
+    .form {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .cards-sec,
+    .form-sec {
+      padding: 70px 0;
+    }
+    .card {
+      padding: 34px 26px;
+    }
+  }
+</style>

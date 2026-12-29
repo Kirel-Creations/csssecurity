@@ -1,0 +1,146 @@
+---
+import { services } from '../data/site';
+---
+<div class="cards">
+  {services.map((s) => (
+    <a href={`/services/${s.slug}`} class="card">
+      <img src={s.card} alt="" loading="lazy" width="700" height="1167" />
+      <span class="target" aria-hidden="true"></span>
+      <div class="desc">
+        <h3>{s.title}</h3>
+        <p>{s.short}</p>
+        <span class="more">View service</span>
+      </div>
+    </a>
+  ))}
+</div>
+
+<style>
+  .cards {
+    --cols: 4;
+    --gap: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+  }
+  /* at rest: white card with the service text. On hover: the photo fades in behind the text, which turns white */
+  .card {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 360px;
+    padding: 26px 22px 24px;
+    border: 1px solid #dedede;
+    border-bottom: 3px solid var(--red);
+    background: #fff;
+    overflow: hidden;
+  }
+  .desc h3 {
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--red);
+    line-height: 1.25;
+  }
+  .desc p {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  .more {
+    font-family: var(--head);
+    text-transform: uppercase;
+    font-size: 15px;
+    color: var(--red);
+    border-bottom: 1.5px solid var(--red);
+  }
+  .card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 0.4s, transform 0.6s;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(3, 5, 25, 0) 15%, rgba(3, 5, 25, 0.6) 50%, rgba(3, 5, 25, 0.94) 100%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .target,
+  .desc {
+    position: relative;
+    z-index: 2;
+  }
+  .target {
+    transition: opacity 0.3s;
+  }
+  .desc h3,
+  .desc p,
+  .more {
+    transition: color 0.3s;
+  }
+  .card:hover img,
+  .card:focus-visible img {
+    opacity: 1;
+    transform: none;
+  }
+  .card:hover::after,
+  .card:focus-visible::after {
+    opacity: 1;
+  }
+  .card:hover .target,
+  .card:focus-visible .target {
+    opacity: 0;
+  }
+  .card:hover .desc h3,
+  .card:focus-visible .desc h3,
+  .card:hover .desc p,
+  .card:focus-visible .desc p,
+  .card:hover .more,
+  .card:focus-visible .more {
+    color: #fff;
+  }
+  @media (max-width: 1100px) {
+    .cards {
+      --cols: 3;
+    }
+  }
+  @media (max-width: 700px) {
+    .cards {
+      --cols: 2;
+      --gap: 14px;
+    }
+    .card {
+      min-height: 0;
+      gap: 18px;
+      padding: 18px 14px;
+    }
+    .target {
+      width: 36px;
+      height: 36px;
+      transform: scale(0.8);
+      transform-origin: left top;
+    }
+    .desc h3 {
+      font-size: 17px;
+      padding-left: 9px;
+    }
+    .desc p {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  }
+</style>

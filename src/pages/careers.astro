@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { jobs, company } from '../data/site';
+---
+<Layout title="Careers">
+  <PageHero
+    title="Careers"
+    text="Join more than 2500 trained security staff working at sites across India."
+    crumbs={[{ label: 'Careers' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="h2">Open roles</h2>
+      <div class="jobs">
+        {jobs.map((j) => (
+          <article class="job">
+            <h3>{j.title}</h3>
+            <p>{j.text}</p>
+            <a class="btn btn-ghost" href={`mailto:${company.email}?subject=${encodeURIComponent('Application: ' + j.title)}`}>Apply by email</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section stone">
+    <div class="container why">
+      <h2 class="h2">What you get at CSS</h2>
+      <ul>
+        <li>A structured training programme that leads to a recognised qualification</li>
+        <li>Skills training for emergencies, fire safety and access control</li>
+        <li>Postings across Kerala and major Indian cities</li>
+        <li>Supervision and support on every site</li>
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .jobs {
+    margin-top: 40px;
+    border-top: 1px solid var(--ink);
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 0.8fr 1.4fr auto;
+    gap: 40px;
+    align-items: center;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .job h3 {
+    font-size: 30px;
+  }
+  .job p {
+    margin: 0;
+    color: var(--steel);
+  }
+  .why {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+  }
+  .why ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .why li {
+    padding: 16px 0 16px 28px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .why li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 26px;
+    width: 12px;
+    height: 3px;
+    background: var(--red);
+  }
+  @media (max-width: 860px) {
+    .job,
+    .why {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .job .btn {
+      justify-self: start;
+    }
+  }
+</style>

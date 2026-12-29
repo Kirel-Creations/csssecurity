@@ -1,0 +1,80 @@
+---
+import { faqs } from '../data/site';
+---
+<section class="section">
+  <div class="container faq">
+    <div>
+      <span class="tag">FAQ</span>
+      <h2 class="title">Questions about<br />our services</h2>
+      <p>Can't find your answer here? Call us or send an enquiry and our team will help.</p>
+      <a href="/contact#enquiry" class="btn btn-bracket">Ask a question</a>
+    </div>
+    <div class="list">
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary><span class="dot-target"></span>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 60px;
+  }
+  .faq p {
+    margin: 20px 0 30px;
+  }
+  .list {
+    display: grid;
+    gap: 12px;
+  }
+  details {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  details[open] {
+    border-color: var(--red);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    font-family: var(--head);
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary {
+    background: var(--red);
+    color: #fff;
+  }
+  details[open] summary .dot-target {
+    border-color: #fff;
+    background: radial-gradient(circle, #fff 4px, transparent 4.5px);
+  }
+  details p {
+    margin: 0 !important;
+    padding: 18px 22px 22px 54px;
+  }
+  @media (max-width: 900px) {
+    .faq {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    summary {
+      font-size: 16px;
+    }
+  }
+</style>

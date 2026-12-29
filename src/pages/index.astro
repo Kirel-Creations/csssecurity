@@ -1,0 +1,602 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import ServicesStack from '../components/ServicesStack.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { company, offices, gallery, tel, services } from '../data/site';
+const team = ['/images/css-gallery-02.webp', '/images/css-gallery-03.webp', '/images/css-gallery-06.webp', '/images/css-gallery-04.webp', '/images/css-gallery-17.webp', '/images/css-gallery-19.webp'];
+---
+<Layout title="Crystal Staffing Solutions : Security Services in Cochin, Guard Staffing, Kochi - Kerala">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1><span class="big">Security guards</span><span class="spaced">for your property</span><span class="spaced">&amp; people</span></h1>
+        <p>
+          Crystal Staffing Solutions is an ISO 9001:2008 certified private security and staffing company in Kochi.
+          Our 2500+ trained guards protect businesses, hotels, sites and homes across India.
+        </p>
+        <a href="/contact#enquiry" class="btn btn-bracket">Contact us</a>
+      </div>
+      <div class="hero-img">
+        <span class="ring" aria-hidden="true"></span>
+        <img src="/images/css-hero.webp" alt="CSS security officer speaking on a radio" width="879" height="1184" fetchpriority="high" />
+      </div>
+    </div>
+    <span class="hero-wm" aria-hidden="true">CSS</span>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section">
+    <div class="container">
+      <div class="svc-head">
+        <div>
+          <span class="tag">Our services</span>
+          <h2 class="title">Smart security service<br />for your safety</h2>
+        </div>
+        <div>
+          <p>
+            Our well-organised network provides security services mainly at Cochin, Delhi, Mumbai, Coimbatore and
+            Bangalore, and we can provide guards to any part of India.
+          </p>
+          <a href="/services" class="line-link">Check all services</a>
+        </div>
+      </div>
+      <ServicesStack />
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <!-- WHY CHOOSE US -->
+  <section class="section">
+    <div class="container why">
+      <div>
+        <span class="tag">Why choose us</span>
+        <h2 class="title">We're trained &amp; professional</h2>
+        <p class="strong">We take full responsibility for your security</p>
+        <p>
+          We have more than 2500 trained security staff who work constantly towards one objective: securing our
+          clients. They are trained to face external disturbances and emergencies, and they work under continuous
+          supervision with zeal and sincerity.
+        </p>
+        <ul class="checks">
+          {services.map((s) => <li><a href={`/services/${s.slug}`}>{s.title}</a></li>)}
+          <li>Customised solutions</li>
+        </ul>
+      </div>
+      <div class="why-img">
+        <img src="/images/css-why.webp" alt="CSS security guard writing a site report" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="history">
+    <div class="container hist-grid">
+      <div class="hist-card">
+        <span class="hist-wm" aria-hidden="true">CSS</span>
+        <span class="tag">Who we are</span>
+        <h2 class="title">Private security company</h2>
+        <p>
+          We are leading service providers with many prestigious and satisfied clients. Our corporate office is in
+          Kochi (Cochin), Kerala, and we operate mainly at Delhi, Mumbai, Bangalore, Coimbatore, Calicut and
+          Trivandrum. We are associated with many renowned industrial and business establishments for their
+          security guarding and staffing services.
+        </p>
+        <div class="exp">
+          <span class="exp-num">2500+</span>
+          <span class="exp-txt">Trained security staff</span>
+          <span class="target" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICES -->
+  <section class="section">
+    <div class="container honor">
+      <div class="red-card">
+        <span class="tag light">Our network</span>
+        <h2>Offices in 11 cities, guards across India</h2>
+        <a href="/contact" class="btn btn-white">Find an office</a>
+      </div>
+      <div class="honor-grid">
+        {offices.slice(0, 2).map((o) => (
+          <article>
+            <span class="ic"><Icon name="pin" /></span>
+            <h3>{o.city.replace(' (Corporate Office)', '')} / {o.city.includes('Corporate') ? 'Corporate office' : 'Regional office'}</h3>
+            <p>{o.lines.slice(1).join(' ')}</p>
+          </article>
+        ))}
+        <article>
+          <span class="ic"><Icon name="pin" /></span>
+          <h3>Branch offices</h3>
+          <p>Hyderabad, Calicut, Coimbatore, Raipur, Patna, Jaipur, Bhubaneswar, Guwahati and Ranchi. <a class="more-link" href="/contact#offices">See all addresses</a></p>
+        </article>
+        <article>
+          <span class="ic"><Icon name="shield" /></span>
+          <h3>Pan India / Deployment</h3>
+          <p>We operate mainly in Cochin, Calicut, Trivandrum, Delhi, Mumbai, Bangalore and Coimbatore, and can provide guards anywhere in India.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section navy team">
+    <div class="container">
+      <div class="team-head">
+        <button class="arrow" data-scroll="-1" aria-label="Previous photos"><Icon name="chevron" /></button>
+        <div>
+          <span class="tag center">Our team</span>
+          <h2 class="title">Well trained CSS security</h2>
+        </div>
+        <button class="arrow next" data-scroll="1" aria-label="Next photos"><Icon name="chevron" /></button>
+      </div>
+      <div class="team-track" data-track>
+        {team.map((g) => <img src={g} alt="CSS security staff on duty" loading="lazy" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section class="section sol">
+    <div class="container">
+      <span class="tag center">Our solutions</span>
+      <h2 class="title">Protect your home or business<br />with CSS security</h2>
+      <p class="sol-lead">
+        From industrial sites and hotels to construction sites, void properties and homes, we provide guarding,
+        housekeeping and training that fit each client's needs and budget.
+      </p>
+      <div class="sol-actions">
+        <a href="/services" class="line-link">Discover more info</a>
+        <a class="call" href={tel(company.phones[0])}>
+          <span class="ic"><Icon name="phone" /></span>
+          <span><small>Call us {company.hours}</small>{company.phones[0]}</span>
+        </a>
+      </div>
+      <div class="certs">
+        <img src="/images/certifications.jpg" alt="Certifications: ISO 9001:2015, QRO, EGAC and IAF" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="grey-faq"><Faq /></section>
+</Layout>
+
+<script>
+  const track = document.querySelector('[data-track]') as HTMLElement | null;
+  document.querySelectorAll('[data-scroll]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!track) return;
+      track.scrollBy({ left: Number((b as HTMLElement).dataset.scroll) * track.clientWidth * 0.5, behavior: 'smooth' });
+    })
+  );
+</script>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, transparent 0 30%, rgba(0, 0, 0, 0.025) 30% 45%, transparent 45%),
+      linear-gradient(45deg, transparent 0 55%, rgba(0, 0, 0, 0.03) 55% 70%, transparent 70%),
+      linear-gradient(180deg, #f1f1f1, #fafafa);
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+    padding: 60px 0 0;
+  }
+  .hero-text {
+    padding-bottom: 90px;
+  }
+  .hero h1 {
+    margin-bottom: 30px;
+  }
+  .big {
+    display: block;
+    font-size: clamp(48px, 6.4vw, 92px);
+    line-height: 1.05;
+    color: var(--red);
+  }
+  .spaced {
+    display: block;
+    font-size: clamp(20px, 2.2vw, 30px);
+    font-weight: 600;
+    letter-spacing: 0.5em;
+    color: #3c3c3c;
+    margin-top: 18px;
+  }
+  .hero p {
+    max-width: 52ch;
+    margin-bottom: 36px;
+  }
+  .hero-img {
+    position: relative;
+    align-self: end;
+    justify-self: center;
+    width: min(470px, 100%);
+  }
+  .hero-img img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+  }
+  .ring {
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    width: 112%;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    border: 2px dashed rgba(177, 36, 26, 0.35);
+    background: radial-gradient(circle, rgba(177, 36, 26, 0.1), rgba(177, 36, 26, 0) 65%);
+  }
+  .hero-wm {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 180px;
+    line-height: 1;
+    color: rgba(0, 0, 0, 0.045);
+  }
+
+  /* SERVICES HEAD */
+  .svc-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+    align-items: center;
+  }
+
+  /* WHY */
+  .why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .strong {
+    font-weight: 600;
+    color: #333;
+    margin-top: 16px;
+  }
+  .checks {
+    list-style: none;
+    padding: 0;
+    margin: 26px 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+  }
+  .checks li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #333;
+  }
+  .checks li::before {
+    content: '•  —';
+    color: var(--red);
+    font-weight: 700;
+    white-space: pre;
+  }
+  .checks a:hover {
+    color: var(--red);
+  }
+  .why-img {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .why-img img {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+  }
+  /* HISTORY */
+  .history {
+    padding: 120px 0;
+    background: linear-gradient(rgba(3, 5, 25, 0.75), rgba(3, 5, 25, 0.75)), url('/images/css-briefing.webp') center 30% / cover;
+  }
+  .hist-grid {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .hist-card {
+    position: relative;
+    width: min(680px, 100%);
+    background: #fff radial-gradient(rgba(177, 36, 26, 0.07) 1.5px, transparent 2px) right bottom / 14px 14px;
+    padding: 56px 56px 48px 100px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .hist-wm {
+    position: absolute;
+    left: 14px;
+    top: 40px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 84px;
+    line-height: 1;
+    color: rgba(3, 5, 25, 0.07);
+  }
+  .exp {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+  }
+  .exp-num {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 48px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .exp-txt {
+    flex: 1;
+    font-family: var(--head);
+    font-size: 34px;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--navy);
+    line-height: 1.1;
+  }
+
+  /* HONOR / OFFICES */
+  .honor {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .red-card {
+    position: sticky;
+    top: 120px;
+    background: var(--red) radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 2px) 0 0 / 16px 16px;
+    padding: 160px 40px 50px;
+    border-radius: 6px;
+    box-shadow: 0 0 60px rgba(177, 36, 26, 0.3);
+  }
+  .red-card h2 {
+    color: #fff;
+    font-size: clamp(30px, 3vw, 40px);
+    line-height: 1.4;
+    margin-bottom: 30px;
+  }
+  .tag.light {
+    color: #fff;
+  }
+  .tag.light::after {
+    filter: brightness(0) invert(1);
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--navy);
+    border-radius: 4px;
+  }
+  .btn-white:hover {
+    background: var(--navy);
+    color: #fff;
+  }
+  .honor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 36px;
+  }
+  .honor-grid article {
+    padding-bottom: 26px;
+    border-bottom: 1px dashed var(--red);
+  }
+  .ic {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    margin-bottom: 22px;
+  }
+  .ic :global(svg) {
+    width: 28px;
+    height: 28px;
+  }
+  .honor-grid h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .honor-grid p {
+    margin: 0;
+  }
+  .more-link {
+    color: var(--red);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* TEAM */
+  .team {
+    background: var(--navy) radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.5px) 0 0 / 18px 18px;
+  }
+  .team-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 50px;
+    gap: 20px;
+  }
+  .arrow {
+    width: 60px;
+    height: 60px;
+    border: 1.5px solid var(--red);
+    border-radius: 4px;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .arrow :global(svg) {
+    width: 22px;
+    height: 22px;
+    transform: rotate(90deg);
+  }
+  .arrow.next :global(svg) {
+    transform: rotate(-90deg);
+  }
+  .arrow:hover {
+    background: var(--red);
+  }
+  .team-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 25%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .team-track::-webkit-scrollbar {
+    display: none;
+  }
+  .team-track img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    object-position: center 30%;
+    scroll-snap-align: start;
+  }
+
+  /* SOLUTIONS */
+  .sol {
+    text-align: center;
+  }
+  .sol-lead {
+    max-width: 900px;
+    margin: 30px auto 40px;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.8;
+    color: var(--navy);
+  }
+  .sol-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+  }
+  .call {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    font-family: var(--head);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .call small {
+    display: block;
+    font-family: var(--body);
+    font-size: 14px;
+    font-weight: 600;
+    color: #777;
+  }
+  .call .ic {
+    margin: 0;
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--red);
+  }
+  .certs {
+    margin: 60px auto 0;
+    padding-top: 40px;
+    border-top: 1px dashed #ccc;
+    display: flex;
+    justify-content: center;
+  }
+  .certs img {
+    width: 260px;
+  }
+  .grey-faq {
+    background: var(--grey);
+  }
+
+  @media (max-width: 1000px) {
+    .hero-grid,
+    .svc-head,
+    .why,
+    .honor {
+      grid-template-columns: 1fr;
+    }
+    .hero-text {
+      padding-bottom: 0;
+    }
+    .hero-img {
+      width: min(360px, 88%);
+    }
+    .hero-text {
+      padding-bottom: 20px;
+    }
+    .red-card {
+      position: static;
+      padding-top: 60px;
+    }
+    .team-track {
+      grid-auto-columns: 50%;
+    }
+    .history {
+      background-attachment: scroll;
+    }
+  }
+  @media (max-width: 600px) {
+    .spaced {
+      letter-spacing: 0.3em;
+    }
+    .checks,
+    .honor-grid {
+      grid-template-columns: 1fr;
+    }
+    .hist-card {
+      padding: 40px 26px;
+    }
+    .hist-wm {
+      display: none;
+    }
+    .exp {
+      flex-wrap: wrap;
+    }
+    .exp-txt {
+      font-size: 26px;
+    }
+    .team-track {
+      grid-auto-columns: 80%;
+    }
+    .team-head .arrow {
+      display: none;
+    }
+  }
+</style>

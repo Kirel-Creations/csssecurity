@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { clients, sectors } from '../data/site';
+---
+<Layout title="Our Clients" description="Malls, hotels, banks, schools, showrooms and IT parks that work with Crystal Staffing Solutions for security and facility staff.">
+  <PageHero title="Our clients" crumbs={[{ label: 'Clients' }]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <div>
+          <span class="tag">Our clients</span>
+          <h2 class="title">Organisations that work with CSS</h2>
+        </div>
+        <p class="intro">
+          Malls, hotels, banks, schools, showrooms and IT parks rely on our guards and facility staff. These are some
+          of the organisations we work with.
+        </p>
+      </div>
+      <ul class="logos">
+        {clients.map((c) => (
+          <li><img src={c.logo} alt={c.name} width={c.w} height={c.h} loading="lazy" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section grey sectors">
+    <div class="container">
+      <span class="tag center">Where we work</span>
+      <h2 class="title">Our focus areas</h2>
+      <ul class="chips">
+        {sectors.map((s) => <li><span class="dot-target" aria-hidden="true"></span>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .logos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    --cols: 5;
+    --gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+  }
+  .logos li {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    display: grid;
+    place-items: center;
+    height: 140px;
+    padding: 20px 22px;
+    background: #fff;
+    border: 1px solid #dedede;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .logos li:hover {
+    border-color: var(--red);
+    box-shadow: 0 10px 24px rgba(3, 5, 25, 0.08);
+  }
+  .logos img {
+    max-width: 100%;
+    max-height: 96px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .sectors {
+    text-align: center;
+  }
+  .chips {
+    list-style: none;
+    margin: 40px auto 0;
+    padding: 0;
+    max-width: 980px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  @media (max-width: 1000px) {
+    .logos {
+      --cols: 3;
+    }
+  }
+  @media (max-width: 600px) {
+    .logos {
+      --cols: 2;
+      --gap: 12px;
+    }
+    .logos li {
+      height: 110px;
+      padding: 14px;
+    }
+    .logos img {
+      max-height: 76px;
+    }
+    .chips li {
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+  }
+</style>

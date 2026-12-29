@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { company, wa } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Crystal Staffing Solutions (CSS) is an ISO 9001:2008 certified private security services and staffing company in Kochi, Kerala, providing security guarding, training, hotel security, cash & facility and housekeeping services.',
+} = Astro.props;
+const fullTitle = title.includes('Crystal Staffing') ? title : `${title} | Crystal Staffing Solutions`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body id="top">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <a class="wa-float" href={wa(company.whatsapp)} target="_blank" rel="noopener" aria-label="Chat with CSS on WhatsApp">
+      <Icon name="whatsapp" />
+    </a>
+    <a class="to-top" href="#top" aria-label="Back to top"><Icon name="chevron" /></a>
+
+    <script>
+      const header = document.querySelector('[data-header]');
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 60);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const toggle = document.querySelector('[data-menu-toggle]');
+      toggle?.addEventListener('click', () => {
+        const open = header?.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', String(!!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      });
+    </script>
+
+    <style>
+      .wa-float {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 40;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--whatsapp);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      }
+      .to-top {
+        position: fixed;
+        right: 24px;
+        bottom: 88px;
+        z-index: 40;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--red);
+        color: #fff;
+        box-shadow: 0 0 0 6px rgba(177, 36, 26, 0.15);
+      }
+      .to-top :global(svg) {
+        width: 22px;
+        height: 22px;
+        transform: rotate(180deg);
+      }
+      .wa-float :global(svg) {
+        width: 28px;
+        height: 28px;
+      }
+    </style>
+  </body>
+</html>

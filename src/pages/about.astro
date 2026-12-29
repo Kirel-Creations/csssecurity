@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Stats from '../components/Stats.astro';
+import Approach from '../components/Approach.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Layout title="Who We Are">
+  <PageHero
+    title="Who we are"
+    text="Crystal Staffing Solutions (CSS) is an ISO 9001:2008 certified private security services and staffing company, with its corporate office in Kochi, Kerala."
+    crumbs={[{ label: 'Who we are' }]}
+  />
+
+  <section class="section">
+    <div class="container story">
+      <figure><img class="photo" src="/images/css-team.webp" alt="The CSS team with its security guards" /></figure>
+      <div class="text">
+        <p class="big">
+          Our major strength is a well-organised and extensive network that provides security services mainly in
+          Cochin, Delhi, Mumbai, Coimbatore and Bangalore. We can provide security guards to any part of India.
+        </p>
+        <p>
+          We are associated with many renowned industrial and business establishments for their security guarding
+          and staffing. Their satisfaction and experience are what drive our growth, and our sincere, effective
+          service has made the company a byword for security and safety.
+        </p>
+        <p>
+          We have more than 2500 trained security staff working towards one objective: securing our clients. They
+          are trained to face external disturbances and emergency situations, and make sure each site stays secure
+          around the clock. We work in close co-ordination with clients and provide specialised, customised
+          security solutions.
+        </p>
+        <p>
+          Our smart, uniformed, highly trained security personnel are under continuous supervision and perform
+          their duty with zeal and sincerity.
+        </p>
+      </div>
+    </div>
+    <div class="container"><Stats /></div>
+  </section>
+
+  <Approach />
+
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    align-items: start;
+    margin-bottom: 80px;
+  }
+  figure {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .big {
+    font-size: 24px;
+    line-height: 1.45;
+  }
+  .text p:not(.big) {
+    color: var(--steel);
+  }
+  @media (max-width: 900px) {
+    .story {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  </style>

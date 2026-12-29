@@ -1,0 +1,184 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { gallery } from '../data/site';
+---
+<Layout title="Gallery">
+  <PageHero
+    title="Gallery"
+    text="Our guards on site, at drills and in training at client locations."
+    crumbs={[{ label: 'Gallery' }]}
+  />
+
+  <section class="section">
+    <div class="container grid">
+      {gallery.map((g, i) => (
+        <button class="tile" data-index={i} aria-label={`Open photo ${i + 1} of ${gallery.length}`}>
+          <img src={g} alt={`CSS photo ${i + 1}`} loading="lazy" />
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <dialog class="lightbox" data-lightbox>
+    <button class="lb-btn lb-close" data-close aria-label="Close"><Icon name="close" /></button>
+    <button class="lb-btn lb-prev" data-prev aria-label="Previous photo"><Icon name="chevron" /></button>
+    <img alt="" data-lb-img />
+    <button class="lb-btn lb-next" data-next aria-label="Next photo"><Icon name="chevron" /></button>
+    <p class="lb-count" data-count></p>
+  </dialog>
+
+  <CtaBand />
+</Layout>
+
+<script define:vars={{ gallery }}>
+  const dlg = document.querySelector('[data-lightbox]');
+  const img = dlg.querySelector('[data-lb-img]');
+  const count = dlg.querySelector('[data-count]');
+  let idx = 0;
+  const show = (i) => {
+    idx = (i + gallery.length) % gallery.length;
+    img.src = gallery[idx];
+    img.alt = `CSS photo ${idx + 1}`;
+    count.textContent = `${idx + 1} / ${gallery.length}`;
+  };
+  document.querySelectorAll('.tile').forEach((t) =>
+    t.addEventListener('click', () => {
+      show(Number(t.dataset.index));
+      dlg.showModal();
+    })
+  );
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.querySelector('[data-prev]').addEventListener('click', () => show(idx - 1));
+  dlg.querySelector('[data-next]').addEventListener('click', () => show(idx + 1));
+  dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .tile {
+    padding: 0;
+    border: 0;
+    cursor: zoom-in;
+    aspect-ratio: 4 / 3;
+    background: var(--stone);
+  }
+  .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+  .lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 92vw;
+  }
+  .lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+  }
+  .lightbox img {
+    max-width: min(92vw, 100vw - 200px);
+    max-height: 82vh;
+    margin: 0 auto;
+  }
+  .lb-count {
+    margin: 14px 0 0;
+    text-align: center;
+    font-family: var(--head);
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+  /* icon buttons pinned to the screen: close top right, carets left and right */
+  .lb-btn {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  /* invisible margin so the small buttons stay easy to tap */
+  .lb-btn::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+  }
+  .lb-btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .lb-btn :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+  .lb-close {
+    top: 20px;
+    right: 20px;
+  }
+  .lb-prev,
+  .lb-next {
+    top: 50%;
+    margin-top: -14px;
+  }
+  .lb-prev {
+    left: 20px;
+  }
+  .lb-next {
+    right: 20px;
+  }
+  .lb-prev :global(svg) {
+    transform: rotate(90deg);
+  }
+  .lb-next :global(svg) {
+    transform: rotate(-90deg);
+  }
+  @media (max-width: 700px) {
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 74vh;
+    }
+    .lb-btn {
+      width: 26px;
+      height: 26px;
+    }
+    .lb-close {
+      top: 12px;
+      right: 12px;
+    }
+    .lb-prev,
+    .lb-next {
+      margin-top: -13px;
+    }
+    .lb-prev {
+      left: 8px;
+    }
+    .lb-next {
+      right: 8px;
+    }
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

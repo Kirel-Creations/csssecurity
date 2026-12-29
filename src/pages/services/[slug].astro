@@ -1,0 +1,158 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, company, tel, wa } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service } = Astro.props;
+---
+<Layout title={service.title} description={service.intro}>
+  <PageHero
+    title={service.title}
+    text={service.short}
+    crumbs={[{ label: 'Services', href: '/services' }, { label: service.title }]}
+  />
+
+  <section class="section">
+    <div class="container detail">
+      <article>
+        <figure><img class="photo" src={service.image} alt={service.title} /></figure>
+        <p class="big">{service.intro}</p>
+        {service.body.map((p) => <p>{p}</p>)}
+      </article>
+
+      <aside>
+        <nav class="box" aria-label="All services">
+          <h2>All services</h2>
+          <ul>
+            {services.map((s) => (
+              <li><a href={`/services/${s.slug}`} aria-current={s.slug === service.slug ? 'page' : undefined}>{s.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="box">
+          <h2>Speak to our team</h2>
+          {company.phones.map((p) => <a class="line" href={tel(p)}>{p}</a>)}
+          <a class="line" href={wa(company.whatsapp)} target="_blank" rel="noopener">WhatsApp {company.whatsapp}</a>
+          <a class="line" href={`mailto:${company.email}`}>{company.email}</a>
+          <p class="hours">{company.hours}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section stone" id="enquiry">
+    <div class="container enq">
+      <div>
+        <h2 class="h2">Ask about {service.title.toLowerCase()}</h2>
+        <p class="intro">Tell us about the site and what you need. We'll reply with a plan and a quote.</p>
+      </div>
+      <div class="card"><EnquiryForm /></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .detail {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 72px;
+    align-items: start;
+  }
+  figure {
+    margin: 0 0 40px;
+    aspect-ratio: 3 / 2;
+  }
+  figure .photo {
+    object-position: center 25%;
+  }
+  article {
+    max-width: 72ch;
+  }
+  .big {
+    font-size: 24px;
+    line-height: 1.45;
+  }
+  article p:not(.big) {
+    color: var(--ink-2);
+  }
+  aside {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    display: grid;
+    gap: 20px;
+  }
+  .box {
+    border: 1px solid var(--line);
+    padding: 24px;
+  }
+  .box h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .box li a {
+    display: block;
+    padding: 9px 0 9px 14px;
+    border-left: 3px solid transparent;
+    color: var(--steel);
+  }
+  .box li a:hover {
+    color: var(--ink);
+  }
+  .box li a[aria-current='page'] {
+    border-color: var(--red);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .line {
+    display: block;
+    padding: 6px 0;
+    font-weight: 500;
+  }
+  .line:hover {
+    color: var(--red);
+  }
+  .hours {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: var(--steel);
+  }
+  .enq {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .enq .intro {
+    margin-top: 20px;
+  }
+  .card {
+    background: #fff;
+    padding: 36px;
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 960px) {
+    .detail,
+    .enq {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+    aside {
+      position: static;
+    }
+    .card {
+      padding: 24px;
+    }
+  }
+</style>

@@ -1,0 +1,130 @@
+---
+import { company, services, tel, wa } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div class="brand">
+        <a href="/" class="f-logo"><img src="/images/logo.png" alt="Crystal Staffing Solutions" width="720" height="409" loading="lazy" /></a>
+        <p>Trained security guards and facility staff for sites across Kerala and India.</p>
+        <a href="/contact#enquiry" class="btn btn-red">Get a quote</a>
+      </div>
+      <nav aria-label="Company">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">Who we are</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/gallery">Gallery</a></li>
+          <li><a href="/clients">Clients</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Services">
+        <h4>Services</h4>
+        <ul>{services.map((s) => <li><a href={`/services/${s.slug}`}>{s.title}</a></li>)}</ul>
+      </nav>
+      <div>
+        <h4>Contact</h4>
+        <ul class="contact">
+          {company.phones.map((p) => <li><a href={tel(p)}>{p}</a></li>)}
+          <li><a href={wa(company.whatsapp)} target="_blank" rel="noopener">WhatsApp {company.whatsapp}</a></li>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li class="muted">{company.hours}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="container bottom-inner">
+      <span>© {year} Crystal Staffing Solutions. All rights reserved.</span>
+      <span>{company.certification}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--navy);
+    color: #a9abb8;
+    font-size: 15px;
+  }
+  .f-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr 1.2fr;
+    gap: 48px;
+    padding: 80px 0 64px;
+  }
+  .f-logo img {
+    width: 150px;
+    height: auto;
+    background: #fff;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 20px;
+  }
+  .brand p {
+    max-width: 30ch;
+    margin-bottom: 24px;
+  }
+  h4 {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: #fff;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    position: relative;
+  }
+  h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 28px;
+    height: 2px;
+    background: var(--red);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+  a:hover {
+    color: #fff;
+  }
+  .contact a {
+    color: #d8d9e0;
+  }
+  .muted {
+    color: #7d8090;
+  }
+  .bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 22px 0;
+    font-size: 14px;
+    color: #7d8090;
+  }
+  @media (max-width: 960px) {
+    .f-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .f-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+</style>
