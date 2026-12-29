@@ -22,11 +22,14 @@ npm run build    # static output in dist/
 
 ## Deploying
 
-Every push to `main` runs `.github/workflows/deploy.yml`. It builds the site and commits the compiled files
-(the contents of `dist/`) to the `deploy` branch. Hostinger is connected to that branch
-(hPanel > Advanced > GIT, branch `deploy`, deploy directory `public_html`) and copies it to the live site.
+Every push to `main` runs `.github/workflows/deploy.yml`. It builds the site and uploads the compiled files
+(the contents of `dist/`) to Hostinger over FTP, into `public_html`.
 
-Do not edit the `deploy` branch by hand; it is overwritten by the next build.
+The FTP details are stored as repository secrets on GitHub (Settings > Secrets and variables > Actions):
+`FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`. They come from hPanel > Files > FTP Accounts.
+
+Only files that changed since the last upload are sent. To run a deploy by hand, open the Actions tab,
+choose "Build and deploy" and click "Run workflow".
 
 ## Before going live
 
