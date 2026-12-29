@@ -1,8 +1,9 @@
 ---
 import { company, services } from '../data/site';
 ---
-<!-- Static form: opens the visitor's mail app. Swap action for a form endpoint (Formspree, Web3Forms, etc.) when going live. -->
-<form class="enquiry" action={`mailto:${company.email}`} method="post" enctype="text/plain">
+<!-- Sent by /form/send.php through the company mailbox. The script that submits it is in Layout.astro. -->
+<form class="enquiry" action="/form/send.php" method="post" data-enquiry data-email={company.email} data-phone={company.phones[0]}>
+  <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
   <div class="row">
     <label>Name<input name="Name" required autocomplete="name" /></label>
     <label>Phone<input name="Phone" type="tel" required autocomplete="tel" /></label>
@@ -18,6 +19,7 @@ import { company, services } from '../data/site';
   </div>
   <label>Your requirement<textarea name="Message" rows="5" placeholder="Site location, number of guards, shift timings"></textarea></label>
   <button type="submit" class="btn btn-primary">Send enquiry</button>
+  <p class="form-status" data-status role="status" aria-live="polite"></p>
 </form>
 
 <style>

@@ -59,6 +59,59 @@ const fullTitle = title.includes('Crystal Staffing') ? title : `${title} | Cryst
         toggle.setAttribute('aria-expanded', String(!!open));
         document.body.style.overflow = open ? 'hidden' : '';
       });
+
+      // Enquiry forms: send to /form/send.php without leaving the page.
+      const messages = {
+        sent: 'Thank you. We have received your enquiry and will call you back.',
+        invalid: 'Please check your name, phone number and email, then send again.',
+        too_many: 'You have sent several enquiries in a short time. Please try again in a few minutes.',
+      };
+      const showStatus = (form, result) => {
+        const status = form.querySelector('[data-status]');
+        if (!status) return;
+        status.className = 'form-status ' + (result === 'sent' ? 'ok' : 'err');
+        if (messages[result]) {
+          status.textContent = messages[result];
+          return;
+        }
+        const { phone, email } = form.dataset;
+        status.innerHTML = `Sorry, your enquiry could not be sent. Please call <a href="tel:${phone.replace(/\s/g, '')}">${phone}</a> or email <a href="mailto:${email}">${email}</a>.`;
+      };
+      // Used only while the mailbox is not connected: open the visitor's own mail app instead.
+      const openMailApp = (form, data) => {
+        const lines = ['Name', 'Phone', 'Email', 'Service', 'Message'].map((key) => `${key}: ${data.get(key) || ''}`);
+        const subject = `Website enquiry: ${data.get('Service') || ''}`;
+        const link = document.createElement('a');
+        link.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+      };
+      document.querySelectorAll('form[data-enquiry]').forEach((form) => {
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const button = form.querySelector('button[type="submit"]');
+          const label = button.textContent;
+          const data = new FormData(form);
+          data.set('Page', window.location.href);
+          button.disabled = true;
+          button.textContent = 'Sending…';
+          try {
+            const response = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+            const answer = await response.json().catch(() => null);
+            if (response.status === 404 || answer?.result === 'not_configured') {
+              openMailApp(form, data);
+            } else {
+              showStatus(form, answer?.result ?? 'failed');
+              if (answer?.ok) form.reset();
+            }
+          } catch {
+            showStatus(form, 'failed');
+          }
+          button.disabled = false;
+          button.textContent = label;
+        });
+      });
     </script>
 
     <style>
