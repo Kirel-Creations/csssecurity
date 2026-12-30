@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { offices, alsoServing, company, services, tel, wa } from '../data/site';
+import { offices, alsoServing, company, services, tel, wa, waText } from '../data/site';
 ---
 <Layout title="Contact">
   <PageHero title="Contact us" crumbs={[{ label: 'Contact us' }]} />
@@ -21,7 +21,7 @@ import { offices, alsoServing, company, services, tel, wa } from '../data/site';
         <h3>Email &amp; WhatsApp</h3>
         <p>Send your requirement and we'll reply with a plan and a quote.</p>
         <a class="val" href={`mailto:${company.email}`}>{company.email}</a>
-        <a class="val small" href={wa(company.whatsapp)} target="_blank" rel="noopener">WhatsApp {company.whatsapp}</a>
+        {company.whatsapp.map((w) => <a class="val small" href={wa(w, waText)} target="_blank" rel="noopener">WhatsApp {w}</a>)}
       </article>
       <article class="card">
         <Icon name="pin" class="bg-icon" />
@@ -75,7 +75,7 @@ import { offices, alsoServing, company, services, tel, wa } from '../data/site';
             <span class="kind">{o.kind ?? (o.city.includes('Corporate') ? 'Corporate office' : 'Regional office')}</span>
             <p>{o.lines.slice(1).map((l) => <>{l}<br /></>)}</p>
             {o.phones.map((p) => <a class="val" href={tel(p)}>{p}</a>)}
-            {o.whatsapp && <a class="val small" href={wa(o.whatsapp)} target="_blank" rel="noopener">WhatsApp {o.whatsapp}</a>}
+            {o.whatsapp.map((w) => <a class="val small" href={wa(w, waText)} target="_blank" rel="noopener">WhatsApp {w}</a>)}
           </article>
         ))}
       </div>

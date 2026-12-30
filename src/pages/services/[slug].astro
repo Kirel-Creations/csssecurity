@@ -9,6 +9,7 @@ export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
 }
 const { service } = Astro.props;
+const waService = `Hello CSS, I would like to enquire about ${service.title}.`;
 ---
 <Layout title={service.title} description={service.intro}>
   <PageHero
@@ -37,7 +38,7 @@ const { service } = Astro.props;
         <div class="box">
           <h2>Speak to our team</h2>
           {company.phones.map((p) => <a class="line" href={tel(p)}>{p}</a>)}
-          <a class="line" href={wa(company.whatsapp)} target="_blank" rel="noopener">WhatsApp {company.whatsapp}</a>
+          {company.whatsapp.map((w) => <a class="line" href={wa(w, waService)} target="_blank" rel="noopener">WhatsApp {w}</a>)}
           <a class="line" href={`mailto:${company.email}`}>{company.email}</a>
           <p class="hours">{company.hours}</p>
         </div>

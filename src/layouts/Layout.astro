@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
-import { company, wa } from '../data/site';
+import { company, wa, waText } from '../data/site';
 
 interface Props {
   title: string;
@@ -42,7 +42,7 @@ const fullTitle = title.includes('Crystal Staffing') ? title : `${title} | Cryst
     </main>
     <Footer />
 
-    <a class="wa-float" href={wa(company.whatsapp)} target="_blank" rel="noopener" aria-label="Chat with CSS on WhatsApp">
+    <a class="wa-float" href={wa(company.whatsapp[0], waText)} target="_blank" rel="noopener" aria-label="Chat with CSS on WhatsApp">
       <Icon name="whatsapp" />
     </a>
     <a class="to-top" href="#top" aria-label="Back to top"><Icon name="chevron" /></a>

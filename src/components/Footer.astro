@@ -1,5 +1,5 @@
 ---
-import { company, services, tel, wa } from '../data/site';
+import { company, services, tel, wa, waText } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
         <h4>Contact</h4>
         <ul class="contact">
           {company.phones.map((p) => <li><a href={tel(p)}>{p}</a></li>)}
-          <li><a href={wa(company.whatsapp)} target="_blank" rel="noopener">WhatsApp {company.whatsapp}</a></li>
+          {company.whatsapp.map((w) => <li><a href={wa(w, waText)} target="_blank" rel="noopener">WhatsApp {w}</a></li>)}
           <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
           <li class="muted">{company.hours}</li>
         </ul>
