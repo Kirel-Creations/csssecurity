@@ -12,6 +12,14 @@
 # If you use an account that opens somewhere else, add a repository variable
 # FTP_SERVER_DIR with the path to the website's folder, ending with a slash,
 # for example public_html/
+#
+# The enquiry forms send mail through a mailbox. Its details are also repository secrets:
+#   SMTP_HOST      the mailbox's outgoing (SMTP) server, for example smtp.hostinger.com
+#   SMTP_USERNAME  the mailbox's full email address
+#   SMTP_PASSWORD  the mailbox's password
+#   SMTP_PORT      optional: 465 (the default) or 587
+# Optional repository variable ENQUIRY_TO: the address, or addresses separated by commas,
+# that should receive the enquiries. If it is not set, they arrive in the mailbox itself.
 name: Build and deploy
 
 on:
@@ -60,6 +68,15 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+
+      - name: Connect the enquiry forms to the mailbox
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || vars.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ENQUIRY_TO: ${{ vars.ENQUIRY_TO }}
+        run: python3 .github/scripts/form-config.py dist/form/config.php
 
       - name: Upload dist/ to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

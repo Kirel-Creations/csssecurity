@@ -315,3 +315,31 @@ p {
     gap: 16px;
   }
 }
+
+/* Enquiry forms */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-status {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.form-status:empty {
+  display: none;
+}
+.form-status.ok {
+  color: #1a7a3c;
+}
+.form-status.err {
+  color: var(--red);
+}
+.form-status a {
+  color: inherit;
+  text-decoration: underline;
+}

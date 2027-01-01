@@ -37,7 +37,22 @@ Only files that changed since the last upload are sent. The upload keeps a small
 To run a deploy by hand, open the Actions tab, choose "Build and deploy" and click "Run workflow".
 Tick "Test run" there to see what would be uploaded without changing anything on the server.
 
+## Enquiry forms
+
+The forms on the Contact page and on each service page send to `public/form/send.php`, a small PHP script
+that runs on the hosting and emails each enquiry through a mailbox. The script that submits the forms
+without leaving the page is in `src/layouts/Layout.astro`.
+
+The mailbox details are repository secrets on GitHub (Settings > Secrets and variables > Actions):
+`SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWORD` and, optionally, `SMTP_PORT` (465 by default, or 587).
+The deploy writes them to `form/config.php` on the hosting. They are never stored in this repository.
+
+Enquiries arrive in that mailbox. To deliver them somewhere else, add a repository variable `ENQUIRY_TO`
+with one address, or several separated by commas.
+
+Until the secrets are added, and when you run `npm run dev` on your computer (which has no PHP), the forms
+open the visitor's own mail app instead.
+
 ## Before going live
 
-- The enquiry form uses `mailto:`. Point its `action` at a form service (Formspree, Web3Forms, etc.) in `src/components/EnquiryForm.astro`.
 - `public/images/logo.jpg` is the old low-res JPG logo; swap in an SVG/PNG when available.

@@ -1,0 +1,4 @@
+# config.php holds the mailbox login for the enquiry forms. Nobody may open it in a browser.
+<Files "config.php">
+  Require all denied
+</Files>

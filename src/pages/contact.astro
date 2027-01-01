@@ -44,8 +44,9 @@ import { offices, alsoServing, company, services, tel, wa, waText } from '../dat
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"></iframe>
 
-        <!-- Static form: opens the visitor's mail app. Swap action for a form endpoint when going live. -->
-        <form class="form" action={`mailto:${company.email}`} method="post" enctype="text/plain">
+        <!-- Sent by /form/send.php through the company mailbox. The script that submits it is in Layout.astro. -->
+        <form class="form" action="/form/send.php" method="post" data-enquiry data-email={company.email} data-phone={company.phones[0]}>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
           <input name="Name" placeholder="Your name*" required autocomplete="name" aria-label="Your name" />
           <input name="Email" type="email" placeholder="Your email" autocomplete="email" aria-label="Your email" />
           <input name="Phone" type="tel" placeholder="Phone*" required autocomplete="tel" aria-label="Phone" />
@@ -55,6 +56,7 @@ import { offices, alsoServing, company, services, tel, wa, waText } from '../dat
           </select>
           <textarea name="Message" rows="6" placeholder="Write message*" required aria-label="Message"></textarea>
           <button type="submit" class="btn btn-bracket">Send now</button>
+          <p class="form-status" data-status role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
@@ -201,6 +203,9 @@ import { offices, alsoServing, company, services, tel, wa, waText } from '../dat
   .form button {
     justify-self: start;
     padding: 16px 34px;
+  }
+  .form .form-status {
+    grid-column: 1 / -1;
   }
 
   .offices-sec .off-head {
