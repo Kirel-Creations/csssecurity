@@ -1,5 +1,5 @@
 ---
-import { nav, services, company, tel } from '../data/site';
+import { nav, services, company, tel, wa, waText } from '../data/site';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -49,7 +49,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         </li>
       ))}
     </ul>
-    <a href={tel(company.phones[0])} class="btn btn-red">Call {company.phones[0]}</a>
+    <div class="m-actions">
+      <a href={tel(company.phones[0])} class="btn btn-red">Call {company.phones[0]}</a>
+      <a href={wa(company.whatsapp[0], waText)} class="btn btn-wa" target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp us</a>
+    </div>
   </div>
 </header>
 
@@ -260,6 +263,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       display: block;
       padding: 5px 0 5px 14px;
       font-size: 15px;
+    }
+    .m-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
   }
 </style>

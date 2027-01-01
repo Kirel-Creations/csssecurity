@@ -7,7 +7,8 @@ export const company = {
   certification: 'ISO 9001:2008 Certified',
   email: 'csscochin@gmail.com',
   phones: ['+91 9645068884', '+91 9895205383'],
-  whatsapp: '+91 7902677778',
+  // WhatsApp enquiry numbers. The first one is used by the WhatsApp buttons.
+  whatsapp: ['+91 9895205383', '+91 9645068884'],
   hours: 'Mon–Sat, 8:00 am to 8:00 pm',
   address:
     'H3, 6th Floor, 140/390, KNA Plaza, Kundanoor Junction, Maradu, Ernakulam, Kerala, India – 682304',
@@ -218,7 +219,7 @@ export const faqs = [
   },
   {
     q: 'How can I make an enquiry?',
-    a: 'Call +91 9645068884 or +91 9895205383, message us on WhatsApp at +91 7902677778, email csscochin@gmail.com, or use the enquiry form on our Contact page. We’re available Mon–Sat, 8:00 am to 8:00 pm.',
+    a: 'Call +91 9645068884 or +91 9895205383, message us on WhatsApp at +91 9895205383 or +91 9645068884, email csscochin@gmail.com, or use the enquiry form on our Contact page. We’re available Mon–Sat, 8:00 am to 8:00 pm.',
   },
 ];
 
@@ -232,7 +233,7 @@ export const offices = [
       'Kerala, India – 682304',
     ],
     phones: ['+91 9645068884', '+91 9895205383'],
-    whatsapp: '+91 7902677778',
+    whatsapp: ['+91 9895205383', '+91 9645068884'],
   },
   {
     city: 'New Delhi',
@@ -242,7 +243,7 @@ export const offices = [
       'Tara Apartment, New Delhi, India',
     ],
     phones: ['+91 9319749098', '+91 9319749099'],
-    whatsapp: '+91 9319749098',
+    whatsapp: ['+91 9319749098'],
   },
   {
     city: 'Hyderabad',
@@ -253,7 +254,7 @@ export const offices = [
       'Madhapur, Hyderabad – 81, Telangana, India',
     ],
     phones: ['+91 9502892266'],
-    whatsapp: '+91 9502892266',
+    whatsapp: ['+91 9502892266'],
   },
   // Branch offices, from the CSS brochure
   {
@@ -261,21 +262,21 @@ export const offices = [
     kind: 'Branch office',
     lines: ['Crystal Staffing Solutions', 'Malakkal Avenue, MES College Road,', 'West Nadakkav, Kozhikode,', 'Kerala – 673011'],
     phones: [],
-    whatsapp: '',
+    whatsapp: [],
   },
   {
     city: 'Coimbatore',
     kind: 'Branch office',
     lines: ['Crystal Staffing Solutions', '1st Floor, Brooke Bond Layout, 13/1B, KSM Rd,', 'R.S. Puram, Coimbatore,', 'Tamil Nadu – 641002'],
     phones: [],
-    whatsapp: '',
+    whatsapp: [],
   },
   {
     city: 'Chhattisgarh',
     kind: 'Branch office',
     lines: ['Crystal Staffing Solutions', 'Near Ojaswee Public School No. 9,', 'Chotta Ashok Nagar, Gudhiyari, Raipur,', 'Chhattisgarh – 492009'],
     phones: [],
-    whatsapp: '',
+    whatsapp: [],
   },
   {
     city: 'Bihar',
@@ -287,35 +288,35 @@ export const offices = [
       'Patna, Bihar – 800007',
     ],
     phones: [],
-    whatsapp: '',
+    whatsapp: [],
   },
   {
     city: 'Rajasthan',
     kind: 'Branch office',
     lines: ['Crystal Staffing Solutions', 'Office No. K-1/2, Basement, Unnati Tower,', 'Central Spine, Vidyadhar Nagar,', 'Jaipur, Rajasthan – 302039'],
     phones: [],
-    whatsapp: '',
+    whatsapp: [],
   },
   {
     city: 'Odisha',
     kind: 'Branch office',
     lines: ['Crystal Staffing Solutions', 'Plot No. 524, First Floor, Jharapada,', 'Jagannath Nagar, Lane 1, PS Laxmisagar,', 'Bhubaneswar, Khorda, Odisha – 751006'],
     phones: [],
-    whatsapp: '',
+    whatsapp: [],
   },
   {
     city: 'Assam',
     kind: 'Branch office',
     lines: ['Crystal Staffing Solutions', 'Assam Engineering College Road, Pragjyotish Nagar,', 'Jalukbari, Amranga, Kamrup (M),', 'Guwahati, Assam – 781014'],
     phones: [],
-    whatsapp: '',
+    whatsapp: [],
   },
   {
     city: 'Jharkhand',
     kind: 'Branch office',
     lines: ['Crystal Staffing Solutions', 'Shop No. 214, Mahuram Toli,', 'Post Booty, Ranchi,', 'Jharkhand – 834009'],
     phones: [],
-    whatsapp: '',
+    whatsapp: [],
   },
 ];
 
@@ -396,4 +397,7 @@ export const gallery = [
 ];
 
 export const tel = (p: string) => 'tel:' + p.replace(/[^\d+]/g, '');
-export const wa = (p: string) => 'https://wa.me/' + p.replace(/[^\d]/g, '');
+// WhatsApp click-to-chat link. `text` is the message that is typed in for the visitor.
+export const waText = 'Hello CSS, I would like to enquire about your security services.';
+export const wa = (p: string, text = '') =>
+  'https://wa.me/' + p.replace(/[^\d]/g, '') + (text ? '?text=' + encodeURIComponent(text) : '');

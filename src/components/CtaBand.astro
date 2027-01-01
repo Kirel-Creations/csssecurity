@@ -1,5 +1,6 @@
 ---
-import { company, tel } from '../data/site';
+import { company, wa, waText } from '../data/site';
+import Icon from './Icon.astro';
 const values = ['Trained staff', 'Supervision', 'Round the clock', 'Custom plans', 'ISO certified'];
 ---
 <section class="cta">
@@ -7,7 +8,10 @@ const values = ['Trained staff', 'Supervision', 'Round the clock', 'Custom plans
     <div class="box">
       <div class="target" aria-hidden="true"></div>
       <p class="msg">As a leading security company in Kerala, we can help you plan the right security cover for your site.</p>
-      <a href="/contact#enquiry" class="btn btn-bracket">Get a quote</a>
+      <div class="actions">
+        <a href="/contact#enquiry" class="btn btn-bracket">Get a quote</a>
+        <a href={wa(company.whatsapp[0], waText)} class="btn btn-wa" target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp us</a>
+      </div>
     </div>
     <ul class="values">
       {values.map((v) => <li><span class="dot-target"></span>{v}</li>)}
@@ -48,6 +52,11 @@ const values = ['Trained staff', 'Supervision', 'Round the clock', 'Custom plans
     line-height: 1.5;
     font-weight: 600;
     color: var(--navy);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
   }
   .values {
     position: relative;

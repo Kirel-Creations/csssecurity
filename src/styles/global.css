@@ -158,6 +158,18 @@ p {
 .btn-red:hover {
   background: var(--navy);
 }
+.btn-wa {
+  background: var(--whatsapp);
+  color: #fff;
+  border-radius: 4px;
+}
+.btn-wa svg {
+  width: 20px;
+  height: 20px;
+}
+.btn-wa:hover {
+  background: var(--navy);
+}
 .navy .btn-red:hover,
 .site-footer .btn-red:hover {
   background: #fff;
